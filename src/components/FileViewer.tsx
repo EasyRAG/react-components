@@ -1,5 +1,6 @@
 // src/components/FileViewer.tsx
 import React, { useState, useEffect } from 'react';
+import { themeBase, themeMinimalBase } from '../styles/theme';
 
 export interface FileMetadata {
   fileId: string;
@@ -273,28 +274,28 @@ export const FileViewer: React.FC<FileViewerProps> = ({
 
     if (theme === 'minimal') {
       return {
-        container: 'easyrag-file-viewer-minimal',
+        container: themeMinimalBase.section,
         fileList: 'border border-gray-300 rounded divide-y divide-gray-200',
         fileItem: 'p-2 text-sm hover:bg-gray-50 cursor-pointer transition',
         fileItemActive: 'bg-blue-50 border-l-2 border-l-blue-500',
         detailsPanel: 'border border-gray-300 rounded p-3 text-sm',
         button: 'px-3 py-1.5 text-sm bg-blue-600 text-white rounded hover:bg-blue-700',
-        deleteButton: 'px-3 py-1.5 text-sm border border-red-500 text-red-600 rounded hover:bg-red-50',
-        error: 'mt-2 text-sm text-red-600',
+        deleteButton: 'cursor-pointer px-3 py-1.5 text-sm border border-red-500 text-red-600 rounded hover:bg-red-50',
+        error: themeMinimalBase.error,
         loading: 'text-sm text-gray-600 flex items-center gap-2',
       };
     }
 
     // Default theme
     return {
-      container: 'easyrag-file-viewer-default',
-      fileList: 'border-2 border-gray-300 rounded-lg divide-y divide-gray-200 bg-gray-50',
-      fileItem: 'p-3 text-sm hover:bg-gray-100 cursor-pointer transition',
-      fileItemActive: 'bg-blue-50 border-l-4 border-l-blue-600',
-      detailsPanel: 'border-2 border-gray-300 rounded-lg p-4 bg-white text-sm',
-      button: 'px-4 py-2 text-sm font-semibold bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition',
-      deleteButton: 'px-4 py-2 text-sm font-medium border-2 border-red-500 text-red-600 rounded-lg hover:bg-red-50 transition',
-      error: 'mt-2 text-sm text-red-600',
+      container: themeBase.section,
+      fileList: 'border border-tahuna-sands-300 bg-tahuna-sands-50 text-xs',
+      fileItem: 'p-3 text-sm hover:bg-tahuna-sands-200 cursor-pointer transition',
+      fileItemActive: 'bg-tahuna-sands-100 border border-tahuna-sands-300',
+      detailsPanel: 'border-2 border-tahuna-sands-300 p-4 bg-tahuna-sands-50 text-sm',
+      button: 'px-4 py-2 text-sm font-semibold bg-slate-900 text-white hover:bg-slate-700 transition',
+      deleteButton: 'cursor-pointer px-4 py-2 text-sm font-medium border-2 border-red-500 text-red-600 hover:bg-red-50 transition',
+      error: themeBase.error,
       loading: 'text-sm text-gray-600 flex items-center gap-2',
     };
   };
@@ -350,7 +351,7 @@ export const FileViewer: React.FC<FileViewerProps> = ({
                           {Object.entries(file.extraMeta).slice(0, 2).map(([key, value]) => (
                             <span
                               key={key}
-                              className="text-xs bg-gray-200 text-gray-700 px-2 py-0.5 rounded"
+                              className="text-xs bg-slate-200 text-gray-700 px-2 py-0.5 border border-slate-300"
                             >
                               {key}: {String(value)}
                             </span>
@@ -372,7 +373,7 @@ export const FileViewer: React.FC<FileViewerProps> = ({
           {/* Details Panel (only in split layout) */}
           {layout === 'split' && (
             <div>
-              <h3 className="text-sm font-semibold text-gray-800 mb-2">Details</h3>
+              <h3 className="text-sm font-semibold text-tahuna-sands-800 mb-2">Details</h3>
               <div className={styles.detailsPanel}>
                 {!selectedFile && (
                   <p className="text-gray-500">{selectFileText}</p>
@@ -385,7 +386,7 @@ export const FileViewer: React.FC<FileViewerProps> = ({
                         {selectedFile.originalName}
                       </p>
                       <p className="text-xs text-gray-500 mt-1">
-                        ID: <code className="bg-gray-100 px-1 py-0.5 rounded">{selectedFile.fileId}</code>
+                        ID: <code className="bg-slate-200 px-1 py-0.5 border border-slate-300">{selectedFile.fileId}</code>
                       </p>
                     </div>
 
@@ -462,7 +463,7 @@ export const FileViewer: React.FC<FileViewerProps> = ({
             href={poweredByUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs text-gray-500 hover:text-gray-700 transition"
+            className="text-[9px] text-gray-500 hover:text-gray-700 transition"
           >
             Powered by <span className="font-medium">EasyRAG</span>
           </a>

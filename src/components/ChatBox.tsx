@@ -1,5 +1,6 @@
 // src/components/ChatBox.tsx
 import React, { useState, useRef, FormEvent, useEffect } from 'react';
+import { themeBase, themeMinimalBase } from "../styles/theme";
 
 export interface Message {
   id: number | string;
@@ -263,48 +264,58 @@ export const ChatBox: React.FC<ChatBoxProps> = ({
   };
 
   // Theme styles
-  const getThemeStyles = () => {
-    if (theme === 'custom') {
-      return {
-        container: customStyles.container || '',
-        messagesContainer: customStyles.messagesContainer || '',
-        messageUser: customStyles.messageUser || '',
-        messageAssistant: customStyles.messageAssistant || '',
-        form: customStyles.form || '',
-        input: customStyles.input || '',
-        button: customStyles.button || '',
-        error: customStyles.error || '',
-        emptyState: customStyles.emptyState || '',
-      };
-    }
-
-    if (theme === 'minimal') {
-      return {
-        container: 'easyrag-chat-minimal',
-        messagesContainer: 'space-y-2 overflow-y-auto p-3 bg-gray-50 rounded',
-        messageUser: 'ml-auto max-w-[80%] px-3 py-2 bg-blue-600 text-white rounded text-sm',
-        messageAssistant: 'mr-auto max-w-[80%] px-3 py-2 bg-white border border-gray-200 rounded text-sm',
-        form: 'flex gap-2 mt-3',
-        input: 'flex-1 px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-500',
-        button: 'px-4 py-2 bg-blue-600 text-white rounded text-sm font-medium hover:bg-blue-700 disabled:opacity-50',
-        error: 'mt-2 text-sm text-red-600',
-        emptyState: 'text-center text-sm text-gray-500 py-8',
-      };
-    }
-
-    // Default theme
+const getThemeStyles = () => {
+  if (theme === "custom") {
     return {
-      container: 'easyrag-chat-default',
-      messagesContainer: 'space-y-3 overflow-y-auto p-4 bg-gray-50 rounded-lg border border-gray-200',
-      messageUser: 'ml-auto max-w-[80%] px-4 py-2 bg-blue-600 text-white rounded-lg text-sm',
-      messageAssistant: 'mr-auto max-w-[80%] px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm shadow-sm',
-      form: 'flex gap-2 mt-4',
-      input: 'flex-1 px-4 py-2 border-2 border-gray-300 rounded-lg text-sm focus:outline-none focus:border-blue-500',
-      button: 'px-6 py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition',
-      error: 'mt-2 text-sm text-red-600',
-      emptyState: 'text-center text-sm text-gray-500 py-12',
+      container: customStyles.container || "",
+      messagesContainer: customStyles.messagesContainer || "",
+      messageUser: customStyles.messageUser || "",
+      messageAssistant: customStyles.messageAssistant || "",
+      form: customStyles.form || "",
+      input: customStyles.input || "",
+      button: customStyles.button || "",
+      error: customStyles.error || "",
+      emptyState: customStyles.emptyState || "",
     };
+  }
+
+  if (theme === "minimal") {
+    return {
+      container: themeMinimalBase.section,
+      messagesContainer:
+        "flex flex-col gap-2 border border-slate-200 bg-slate-50 p-3 text-xs max-h-60 overflow-y-auto rounded-lg",
+      messageUser:
+        "max-w-[80%] ml-auto rounded bg-black text-white px-3 py-2 text-xs",
+      messageAssistant:
+        "max-w-[80%] mr-auto rounded bg-white border border-slate-200 px-3 py-2 text-xs text-slate-800",
+      form: "mt-3 flex gap-2",
+      input:
+        "flex-1 border border-slate-200 bg-white px-3 py-2 text-xs text-slate-800 outline-none focus:border-slate-400 rounded",
+      button:
+        "cursor-pointer bg-black px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60 rounded",
+      error: themeMinimalBase.error,
+      emptyState: "text-xs text-slate-500 py-6 text-center",
+    };
+  }
+
+  // default (Playground look)
+  return {
+    container: themeBase.section,
+    messagesContainer:
+      "flex flex-col gap-3 border border-tahuna-sands-300 bg-tahuna-sands-50 p-3 text-xs max-h-60 overflow-y-auto",
+    messageUser:
+      "max-w-[80%] ml-auto rounded bg-black text-white px-3 py-2 text-xs",
+    messageAssistant:
+      "max-w-[80%] mr-auto rounded bg-white border border-tahuna-sands-300 px-3 py-2 text-xs text-slate-800",
+    form: "mt-4 flex gap-2",
+    input:
+      "flex-1 border border-tahuna-sands-300 bg-white px-3 py-2 text-xs text-slate-800 outline-none focus:border-tahuna-sands-900",
+    button:
+      "cursor-pointer bg-black px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60",
+    error: themeBase.error,
+    emptyState: "text-xs text-slate-500 py-6",
   };
+};
 
   const styles = getThemeStyles();
 
@@ -367,7 +378,7 @@ export const ChatBox: React.FC<ChatBoxProps> = ({
             href={poweredByUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs text-gray-500 hover:text-gray-700 transition"
+            className="text-[9px] text-gray-500 hover:text-gray-700 transition"
           >
             Powered by <span className="font-medium">EasyRAG</span>
           </a>

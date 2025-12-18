@@ -1,0 +1,30 @@
+/* EasyRAG React Components Styles */
+
+/* ============================================
+   Base Styles
+   ============================================ */
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --color-tahuna-sands-50: #F7F3E4;
+  --color-tahuna-sands-100: #eae9c2;
+  --color-tahuna-sands-200: #e1dfa6;
+  --color-tahuna-sands-300: #DDCF9E;
+  --color-tahuna-sands-400: #c6bb59;
+  --color-tahuna-sands-500: #bba445;
+  --color-tahuna-sands-600: #a5863a;
+  --color-tahuna-sands-700: #8a6833;
+  --color-tahuna-sands-800: #71542f;
+  --color-tahuna-sands-900: #5e4529;
+  --color-tahuna-sands-950: #352513;
+}

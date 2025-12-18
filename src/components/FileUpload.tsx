@@ -1,7 +1,7 @@
 // src/components/FileUpload.tsx
 import React, { useCallback, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
-
+import { themeBase, themeMinimalBase } from '../styles/theme';
 export interface FileUploadProps {
   // Authentication
   token: string;
@@ -196,25 +196,26 @@ export const FileUpload: React.FC<FileUploadProps> = ({
       };
     }
 
-    if (theme === 'minimal') {
+   if (theme === "minimal") {
       return {
-        container: 'easyrag-upload-minimal',
-        dropzone: 'border border-gray-300 rounded p-4 cursor-pointer hover:border-gray-400 transition',
-        dropzoneActive: 'border-blue-500 bg-blue-50',
-        fileList: 'mt-2 text-sm text-gray-600',
-        button: 'text-sm text-blue-600 hover:underline',
-        error: 'mt-2 text-sm text-red-600',
+        container: themeMinimalBase.section,
+        dropzone:
+          "border border-slate-200 rounded p-4 cursor-pointer text-center hover:border-slate-400 transition bg-white",
+        dropzoneActive: "border-slate-400 bg-slate-50",
+        fileList: "mt-3 text-xs text-slate-600",
+        button: "text-xs font-medium text-slate-800 hover:underline",
+        error: themeMinimalBase.error,
       };
     }
 
-    // Default theme
     return {
-      container: 'easyrag-upload-default',
-      dropzone: 'border-2 border-dashed border-gray-300 rounded-lg p-6 cursor-pointer hover:border-gray-400 transition text-center',
-      dropzoneActive: 'border-blue-500 bg-blue-50',
-      fileList: 'mt-3 space-y-1 text-sm text-gray-700',
-      button: 'text-sm font-medium text-blue-600 hover:underline',
-      error: 'mt-2 text-sm text-red-600',
+      container: themeBase.section,
+      dropzone:
+        "border-2 border-dashed border-tahuna-sands-300 p-6 cursor-pointer text-center hover:border-tahuna-sands-500 transition bg-tahuna-sands-50",
+      dropzoneActive: "border-tahuna-sands-900 bg-tahuna-sands-100",
+      fileList: "mt-3 text-xs text-slate-600",
+      button: "text-xs font-medium text-tahuna-sands-800 hover:underline",
+      error: themeBase.error,
     };
   };
 
@@ -283,7 +284,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
             href={poweredByUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs text-gray-500 hover:text-gray-700 transition"
+            className="text-[9px] text-gray-500 hover:text-gray-700 transition"
           >
             Powered by <span className="font-medium">EasyRAG</span>
           </a>

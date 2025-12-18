@@ -1,6 +1,6 @@
 // src/components/SearchBox.tsx
 import React, { useState, FormEvent } from 'react';
-
+import { themeBase, themeMinimalBase } from '../styles/theme';
 export interface SearchResult {
   score: number;
   pageContent: string;
@@ -158,30 +158,36 @@ export const SearchBox: React.FC<SearchBoxProps> = ({
       };
     }
 
-    if (theme === 'minimal') {
+    if (theme === "minimal") {
       return {
-        container: 'easyrag-search-minimal',
-        form: 'flex gap-2',
-        input: 'flex-1 px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-500',
-        button: 'px-4 py-2 bg-blue-600 text-white rounded text-sm font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed',
-        resultsContainer: 'mt-3 space-y-2',
-        resultCard: 'p-3 border border-gray-200 rounded text-sm',
-        error: 'mt-2 text-sm text-red-600',
-        loading: 'mt-2 text-sm text-gray-600',
+        container: themeMinimalBase.section,
+        form: "mt-3 flex gap-2",
+        input:
+          "flex-1 border border-slate-200 bg-white px-3 py-2 text-xs text-slate-800 outline-none focus:border-slate-400 rounded",
+        button:
+          "cursor-pointer bg-black px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-60 rounded",
+        resultsContainer: "mt-3 flex flex-col gap-3 max-h-96 overflow-y-auto",
+        resultCard: "p-3 bg-white border border-slate-200 rounded",
+        error: themeMinimalBase.error,
+        loading: "mt-2 text-xs text-slate-500 flex items-center gap-2",
       };
     }
 
-    // Default theme
     return {
-      container: 'easyrag-search-default',
-      form: 'flex gap-2',
-      input: 'flex-1 px-4 py-2 border-2 border-gray-300 rounded-lg text-sm focus:outline-none focus:border-blue-500',
-      button: 'px-6 py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition',
-      resultsContainer: 'mt-4 space-y-3 max-h-96 overflow-y-auto',
-      resultCard: 'p-4 bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition',
-      error: 'mt-2 text-sm text-red-600',
-      loading: 'mt-2 text-sm text-gray-600 flex items-center gap-2',
+      container: themeBase.section,
+      form: "mt-4 flex gap-2",
+      input:
+        "flex-1 border border-tahuna-sands-300 bg-white px-3 py-2 text-xs text-slate-800 outline-none focus:border-tahuna-sands-900",
+      button:
+        "cursor-pointer bg-black px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-60",
+      resultsContainer:
+        "mt-4 flex flex-col gap-3 max-h-96 overflow-y-auto",
+      resultCard:
+        "p-4 bg-white border border-tahuna-sands-300",
+      error: themeBase.error,
+      loading: "mt-2 text-xs text-slate-500 flex items-center gap-2",
     };
+
   };
 
   const styles = getThemeStyles();
@@ -261,7 +267,7 @@ export const SearchBox: React.FC<SearchBoxProps> = ({
             href={poweredByUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs text-gray-500 hover:text-gray-700 transition"
+            className="text-[9px] text-gray-500 hover:text-gray-700 transition"
           >
             Powered by <span className="font-medium">EasyRAG</span>
           </a>
